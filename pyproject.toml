@@ -1,0 +1,22 @@
+[project]
+name = "caia-safety"
+version = "0.3.0"
+description = "Shared kill-switch + cost-cap + circuit-breaker helpers for CAIA services (extracted from 5+ apps)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "CAIA Contributors" }]
+dependencies = ["httpx>=0.27.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3.3", "pytest-cov>=5.0.0", "respx>=0.21.1"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/caia_safety"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
