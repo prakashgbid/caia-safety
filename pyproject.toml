@@ -1,11 +1,19 @@
 [project]
 name = "caia-safety"
 version = "0.3.0"
-description = "Shared kill-switch + cost-cap + circuit-breaker helpers for CAIA services (extracted from 5+ apps)."
+description = "Kill switch + circuit breaker + safety guards for CAIA services (Postgres-backed durable state, STOL-6987)."
 readme = "README.md"
-license = { text = "MIT" }
+license = { text = "Apache-2.0" }
 requires-python = ">=3.10"
-authors = [{ name = "CAIA Contributors" }]
+authors = [{ name = "Prakash Gbid" }]
+keywords = ["safety", "kill-switch", "circuit-breaker", "cost-cap", "runaway-loop-guard", "caia"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
 dependencies = ["httpx>=0.27.2"]
 
 [project.optional-dependencies]
@@ -20,3 +28,14 @@ packages = ["src/caia_safety"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[project.urls]
+Homepage = "https://github.com/prakashgbid/caia-safety"
+Repository = "https://github.com/prakashgbid/caia-safety"
+Issues = "https://github.com/prakashgbid/caia-safety/issues"
+Changelog = "https://github.com/prakashgbid/caia-safety/releases"
+
+[tool.semantic_release]
+version_toml = ["pyproject.toml:project.version"]
+branch = "main"
+build_command = "pip install build && python -m build"
